@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa me tundje</title>
+<meta name="claude:search" content="A Secret Santa name draw in Albanian where everyone uses their own phone. The organiser enters the names, then sends each person a personal link by WhatsApp or copy; opening it and shaking the phone opens an illustrated gift box that reveals who they buy for. Cranberry red Christmas look with falling snow. Also called gift exchange draw, name picker or Kris Kringle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5152f;--deep:#8d0c22;--snow:#fff;--ink:#3a0710;--pine:#0f5b41;--gold:#ffcf5c;--tint:#fbe9ea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--red);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.stage{position:relative;height:36vh;min-height:230px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg{width:100%;height:100%;display:block}
+body[data-v=shake] .stage{height:50vh;cursor:grab}
+body[data-v=reveal] .stage{height:52vh}
+#gift{transform-box:fill-box;transform-origin:50% 90%}
+#lid{transition:transform .5s cubic-bezier(.3,1.6,.6,1);transform-box:fill-box;transform-origin:100% 100%}
+.open #lid{transform:translate(38px,-58px) rotate(24deg)}
+#tag{position:absolute;left:50%;top:9%;width:min(82%,380px);background:var(--snow);border-radius:14px;padding:14px 18px 18px;text-align:center;transform:translateX(-50%) rotate(-3deg);box-shadow:0 10px 0 #0003;animation:pop .5s cubic-bezier(.3,1.5,.6,1)}
+#tag b{display:block;font:400 clamp(34px,9vw,52px)/1.05 "Lilita One",Nunito,sans-serif;color:var(--red);overflow-wrap:anywhere}
+@keyframes pop{from{transform:translate(-50%,130px) scale(.3)}}
+main{background:var(--snow);border-radius:28px 28px 0 0;padding:26px max(20px,5vw) 40px}
+section{max-width:520px;margin:auto}
+h1{font:400 clamp(32px,7vw,46px)/1.05 "Lilita One",Nunito,sans-serif;margin:0 0 8px;color:var(--red);overflow-wrap:anywhere;outline:0}
+p{margin:0 0 16px}
+label{font-weight:800;display:block;margin:16px 0 6px}
+input,select,button{font:700 16px/1.2 Nunito,sans-serif;min-height:48px;border-radius:14px;color:inherit}
+input,select{width:100%;border:2px solid #d9a9b0;background:#fff;padding:10px 14px}
+button{border:0;padding:12px 18px;background:var(--tint);cursor:pointer}
+button.go{background:var(--pine);color:#fff;font-size:18px;width:100%;min-height:56px;margin-top:20px}
+button.txt{background:none;text-decoration:underline;padding-inline:4px}
+h1:focus-visible{outline:0!important}
+:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.row{display:flex;gap:8px}.row>button{flex:none}
+ul{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+li{background:var(--tint);border-radius:14px;padding-left:14px;font-weight:700;display:flex;align-items:center;overflow-wrap:anywhere}
+li button{background:none;font-size:22px;min-width:44px;padding:0}
+details{border-top:2px solid var(--tint);margin-top:18px;padding-top:6px}
+summary{font-weight:800;padding:12px 0;cursor:pointer}
+#people{margin:8px 0 16px}
+#people>div{padding:14px 0;border-bottom:2px solid var(--tint)}
+#people b{font-size:19px;overflow-wrap:anywhere}#people small{font-size:14px;margin-left:8px;color:var(--pine);font-weight:800}
+#people .row{margin-top:8px;flex-wrap:wrap}
+#people a{display:flex;align-items:center;min-height:48px;border-radius:14px;padding:0 18px;background:var(--pine);color:#fff;font-weight:700;text-decoration:none}
+#people button:disabled{opacity:.6;cursor:default}
+#people input{margin-top:8px}
+.bar{height:16px;border-radius:9px;background:var(--tint);overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .15s}
+.msg{color:var(--deep);font-weight:700;min-height:1.5em;margin:10px 0 0}
+.flake{animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(460px)}}
+@media(min-width:900px){body{grid-template:minmax(0,1fr)/1.1fr 1fr}.stage,body[data-v] .stage{height:100vh}main{border-radius:36px 0 0 36px;display:grid;align-items:center}section{width:100%}#tag{top:16%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body data-v="setup">
+<div class="stage" id="stage">
+<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="200" cy="215" r="170" fill="#c62a42"/>
+<g id="snow" fill="#fff"></g>
+<path d="M-400 345Q-150 290 60 335T420 325T800 340V400H-400Z" fill="#f3cdd2"/>
+<path d="M-400 370Q-100 335 200 362T800 358V400H-400Z" fill="#fff"/>
+<ellipse cx="212" cy="366" rx="112" ry="10" fill="#e3b3ba"/>
+<g id="gift">
+<path d="M112 205H288V352Q288 364 276 364H124Q112 364 112 352Z" fill="#fff3dc"/>
+<path d="M244 205H288V352Q288 364 276 364H244Z" fill="#ecd3a9"/>
+<path d="M182 205H218V364H182Z" fill="#0f5b41"/><path d="M207 205H218V364H207Z" fill="#0a4431"/>
+<path d="M112 205H288V218H112Z" fill="#d9b985"/>
+<g id="lid">
+<path d="M200 162C170 98 108 104 122 140C130 162 172 166 200 162Z" fill="#177a58"/><path d="M200 162C172 128 140 122 140 138C141 152 176 160 200 162Z" fill="#0a4431"/>
+<path d="M200 162C230 98 292 104 278 140C270 162 228 166 200 162Z" fill="#177a58"/><path d="M200 162C228 128 260 122 260 138C259 152 224 160 200 162Z" fill="#0a4431"/>
+<rect x="100" y="162" width="200" height="46" rx="8" fill="#fffaf0"/><path d="M250 162H292Q300 162 300 170V200Q300 208 292 208H250Z" fill="#f1dcb6"/>
+<rect x="180" y="162" width="40" height="46" fill="#0f5b41"/><rect x="184" y="146" width="32" height="28" rx="9" fill="#ffcf5c"/>
+</g></g></svg>
+<div id="tag" hidden><span id="tagTop"></span><b id="tagName"></b><span id="tagBudget"></span></div>
+</div>
+<main>
+<section id="setup">
+<h1 tabindex="-1">Kush luan Secret Santa?</h1>
+<p>Shkruaj emrat dhe dërgoji secilit linkun e vet. Secili tund telefonin e tij dhe sheh kujt i bën dhuratë.</p>
+<form id="addForm"><label for="name">Emri</label><div class="row"><input id="name" autocomplete="off" maxlength="200" placeholder="p.sh. Arta, Besi, Drini" enterkeyhint="done"><button>Shto</button></div></form>
+<ul id="names"></ul>
+<button class="txt" id="sample" type="button">Provo me emra shembull</button>
+<label for="budget">Buxheti (opsional)</label><input id="budget" maxlength="40" autocomplete="off" placeholder="p.sh. deri në 20 €">
+<details><summary>Kush nuk duhet t’i bjerë njëri-tjetrit?</summary>
+<p>Për shembull çiftet, që gjithsesi i bëjnë dhuratë njëri-tjetrit.</p>
+<div class="row"><select id="exA" aria-label="Personi i parë"></select><select id="exB" aria-label="Personi i dytë"></select><button id="exAdd" type="button">Shto</button></div><ul id="pairs"></ul></details>
+<details><summary>Ke marrë një link ose kod?</summary>
+<form id="codeForm"><label for="code">Ngjite këtu</label><div class="row"><input id="code" autocomplete="off"><button>Hape</button></div><p class="msg" id="codeMsg" role="status"></p></form></details>
+<button class="go" id="start" type="button">Përziej emrat</button><p class="msg" id="setupMsg" role="status"></p>
+</section>
+<section id="pick" hidden>
+<h1 tabindex="-1" id="pickTitle">Kush e ka radhën?</h1><p id="pickSub"></p>
+<div class="bar"><i id="doneBar"></i></div><div id="people"></div>
+<button id="again" type="button">Përziej sërish</button> <button class="txt" id="reset" type="button">Fillo nga e para</button>
+</section>
+<section id="shake" hidden>
+<h1 tabindex="-1" id="shakeTitle"></h1><p>Sigurohu që askush tjetër nuk e sheh ekranin. Mund ta tundësh edhe dhuratën me gisht, majtas e djathtas.</p>
+<div class="bar"><i id="shakeBar"></i></div>
+<button class="go" id="enable" type="button">Aktivizo tundjen e telefonit</button>
+<p class="msg" id="shakeMsg" role="status"></p><p id="shakeId"></p>
+<button id="auto" type="button">Hape pa tundur</button> <button class="txt" id="back" type="button">Nuk jam unë, kthehu</button>
+</section>
+<section id="reveal" hidden>
+<h1 tabindex="-1">Mbaje sekret!</h1><p id="revealText"></p>
+<button class="go" id="hide" type="button">E pashë, fshihe</button>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),KEY='secret-santa-v1';
+let S={names:[],pairs:[],budget:'',draw:null,seen:[],sent:[],id:'',who:null,view:'setup'};
+let guest=null; // {id,g,r,b,code}: personi që hapi linkun e vet
+let power=0,listening=false,gotMotion=false,perms=null,permState='',timer=0,resetArmed=false,againArmed=false;
+const save=()=>{if(!guest)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const rnd=n=>{const m=2**32-2**32%n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,x,f)=>{const e=document.createElement(t);e.textContent=x;if(f)e.onclick=f;return e};
+
+// last: shorti i mëparshëm {dhuruesi: marrësi}; zgjidhet ai që përsërit sa më pak prej tij
+function draw(names,pairs,last={}){
+  let best=null,min=Infinity;
+  const ok=(a,b)=>a!==b&&!pairs.some(p=>p.includes(a)&&p.includes(b));
+  for(let t=0;t<2000;t++){const r=mix(names);if(!names.every((n,i)=>ok(n,r[i])))continue;const c=names.filter((n,i)=>last[n]===r[i]).length;if(!c)return r;if(c<min){min=c;best=r}}
+  if(best)return best;
+  // Shumë kufizime: gjej një çiftim të vlefshëm nëse ekziston
+  const giver=new Map(),go=(g,vis)=>{for(const r of mix(names))if(ok(g,r)&&!vis.has(r)){vis.add(r);if(!giver.has(r)||go(giver.get(r),vis)){giver.set(r,g);return true}}return false};
+  for(const g of mix(names))if(!go(g,new Set()))return null;
+  const out=new Map([...giver].map(([r,g])=>[g,r]));return names.map(n=>out.get(n));
+}
+// Linku personal: #g-… mban dhuruesin dhe marrësin, të koduar që të mos lexohen me sy (nuk është enkriptim)
+const PAGE=window.claude||self!==top||!/^https?:$/.test(location.protocol)?'https://claude.ai/artifact/1tFkNuECsTU8yA8s4dQpTn':location.href.split('#')[0];
+const A32='abcdefghijkmnpqrstuvwxyz23456789';
+const scramble=(b,k)=>b.map(v=>{k=(Math.imul(k,1103515245)+12345)>>>0;return v^(k>>>16&255)});
+const sum=b=>b.reduce((h,v)=>(h*31+v)&65535,7);
+function encode(o){
+  const t=new TextEncoder().encode([o.id,o.g,o.r,o.b].join('\n')),k=rnd(65536),c=sum(t),all=[k>>8,k&255,...scramble([c>>8,c&255,...t],k)];
+  let bits=0,n=0,out='';for(const v of all){bits=bits<<8|v;n+=8;while(n>=5){n-=5;out+=A32[bits>>n&31]}bits&=(1<<n)-1}
+  return 'g-'+out+(n?A32[bits<<(5-n)&31]:'');
+}
+function decode(x){
+  const m=/(?:^|[^a-z0-9])g-([a-z2-9]{12,})/.exec(String(x));if(!m)return null;
+  let bits=0,n=0;const all=[];for(const ch of m[1]){const v=A32.indexOf(ch);if(v<0)return null;bits=bits<<5|v;n+=5;if(n>=8){n-=8;all.push(bits>>n&255);bits&=(1<<n)-1}}
+  const d=scramble(all.slice(2),all[0]<<8|all[1]),t=d.slice(2);if((d[0]<<8|d[1])!==sum(t))return null;
+  const [id,g,r,b='']=new TextDecoder().decode(new Uint8Array(t)).split('\n');return r?{id,g,r,b,code:'g-'+m[1]}:null;
+}
+const session=v=>{try{if(v===undefined)return sessionStorage.getItem(KEY);v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch{}};
+const newId=()=>String(1000+rnd(9000));
+const view=()=>guest?guest.view:S.view;
+const me=()=>guest?.g??S.who;
+function person(x){
+  const box=el('div',''),row=el('div',''),st=el('small',S.seen.includes(x)?'E nxori emrin këtu':S.sent.includes(x)?'Linku u përgatit':'');row.className='row';
+  const url=PAGE+'#'+encode({id:S.id,g:x,r:S.draw[S.names.indexOf(x)],b:S.budget}),text=`${x}, hape këtë link dhe tunde telefonin për të parë kujt i bën dhuratë: ${url}`;
+  const sent=t=>{if(!S.sent.includes(x))S.sent.push(x);save();st.textContent=t;progress()};
+  const wa=el('a','WhatsApp',()=>sent('Linku u përgatit'));wa.href='https://wa.me/?text='+encodeURIComponent(text);wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Dërgo linkun e '+x+' me WhatsApp');
+  const cp=el('button','Kopjo linkun',async()=>{try{await navigator.clipboard.writeText(text);sent('Linku u kopjua')}catch{let i=box.querySelector('input');if(!i){i=el('input','');i.readOnly=true;i.value=text;i.setAttribute('aria-label','Linku i '+x);box.append(i)}i.select();sent('Kopjoje më poshtë')}});
+  const here=el('button','Tunde këtu',()=>{S.who=x;show('shake')});here.disabled=S.seen.includes(x);
+  row.append(wa,cp,here);box.append(el('b',x),st,row);return box;
+}
+function progress(){
+  const n=S.names.length,d=S.names.filter(x=>S.seen.includes(x)||S.sent.includes(x)).length;
+  $('pickTitle').textContent=d===n?'Të gjithë e kanë linkun!':'Dërgoji secilit linkun e vet';
+  $('pickSub').textContent=`${d} nga ${n} gati. Shorti nr. ${S.id}. Mos i hap linket e të tjerëve: tregojnë emrin e tyre.`;
+  $('doneBar').style.width=d/n*100+'%';
+}
+const remember=()=>{if(S.draw)S.last=Object.fromEntries(S.names.map((n,i)=>[n,S.draw[i]]))};
+function setup(){
+  $('names').replaceChildren(...S.names.map(n=>{const l=el('li',n),b=el('button','×',()=>{S.names=S.names.filter(x=>x!==n);S.pairs=S.pairs.filter(p=>!p.includes(n));save();setup()});b.setAttribute('aria-label','Hiq '+n);l.append(b);return l}));
+  $('pairs').replaceChildren(...S.pairs.map(p=>{const l=el('li',p.join(' dhe ')),b=el('button','×',()=>{S.pairs=S.pairs.filter(x=>x!==p);save();setup()});b.setAttribute('aria-label','Hiq '+p.join(' dhe '));l.append(b);return l}));
+  ['exA','exB'].forEach((i,k)=>{const v=$(i).value;$(i).replaceChildren(...S.names.map(n=>new Option(n,n)));$(i).value=S.names.includes(v)?v:S.names[k]??''});
+  $('sample').hidden=S.names.length>0;$('budget').value=S.budget;
+  $('start').textContent=S.names.length>2?`Përziej ${S.names.length} emrat`:'Përziej emrat';
+}
+function show(v,focus=true){
+  if(guest)guest.view=v;else S.view=v;save();document.body.dataset.v=v;
+  for(const s of ['setup','pick','shake','reveal'])$(s).hidden=s!==v;
+  const open=v==='reveal';$('stage').classList.toggle('open',open);$('tag').hidden=!open;
+  $('tagName').textContent='';$('gift').style.transform='';clearInterval(timer);
+  if(v==='setup')setup();
+  if(v==='pick'){
+    resetArmed=againArmed=false;$('reset').textContent='Fillo nga e para';$('again').textContent='Përziej sërish';
+    $('people').replaceChildren(...S.names.map(person));progress();
+  }
+  if(v==='shake'){power=0;$('shakeBar').style.width=0;$('shakeTitle').textContent=me()+', tunde telefonin!';$('shakeId').textContent=guest?'Shorti nr. '+guest.id:'';$('back').hidden=!!guest&&!S.draw;$('back').textContent=guest?'Kthehu te shorti im':'Nuk jam unë, kthehu';$('shakeMsg').textContent='';$('auto').disabled=false;readyMotion()}
+  if(open){const b=guest?guest.b:S.budget;$('tagTop').textContent=me()+', ti i bën dhuratë:';$('tagName').textContent=guest?guest.r:S.draw[S.names.indexOf(S.who)];$('tagBudget').textContent=b?'Buxheti: '+b:'';$('revealText').textContent=guest?'Nëse e harron, hape sërish linkun tënd dhe tunde përsëri.':'Mbaje mend emrin. Pasi ta fshehësh, nuk shfaqet më këtu.'}
+  if(focus){scrollTo(0,0);document.querySelector('#'+v+' h1').focus({preventScroll:true})}
+}
+function bump(d){
+  if(view()!=='shake')return;
+  power=Math.min(1,power+d);$('shakeBar').style.width=power*100+'%';
+  $('gift').style.transform=`rotate(${(Math.random()<.5?-1:1)*(4+power*9)}deg)`;
+  if(power>=1)show('reveal');
+}
+let last=null,lastHit=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  if(!gotMotion){gotMotion=true;$('enable').hidden=true;if(view()==='shake')$('shakeMsg').textContent='Gati. Tunde fort!'}
+  const p=last;last=[a.x,a.y,a.z];if(!p)return;
+  const d=Math.hypot(...last.map((v,i)=>v-p[i])),t=Date.now();
+  if(d>9&&t-lastHit>90){lastHit=t;bump(.09)}
+}
+function listen(){if(!listening){listening=true;addEventListener('devicemotion',onMotion)}}
+const needsAsk=()=>typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function';
+const noMotion=()=>{$('enable').hidden=true;$('shakeMsg').textContent='Sensori nuk punon këtu. Hape faqen në Safari ose Chrome në telefon, ose tunde dhuratën me gisht.'};
+function readyMotion(){
+  $('enable').hidden=gotMotion;
+  if(gotMotion)$('shakeMsg').textContent='Gati. Tunde fort!';
+  else if(typeof DeviceMotionEvent==='undefined'||permState==='unavailable')noMotion();
+  else listen(); // ku duhet leje, ngjarjet nisin pas butonit
+}
+$('enable').onclick=async()=>{
+  try{
+    // Safari e pranon kërkesën vetëm direkt nga prekja
+    if(perms&&permState!=='granted'){await perms.request(['motion']);permState=String(await perms.state?.('motion')??'')}
+    if(needsAsk()&&await DeviceMotionEvent.requestPermission()!=='granted')throw 0;
+    listen();setTimeout(()=>{if(!gotMotion&&view()==='shake')noMotion()},1500);
+  }catch{noMotion()}
+};
+(async()=>{try{perms=await window.claude?.use?.('permissions')??null;if(perms){permState=String(await perms.state?.('motion')??'');if(view()==='shake')readyMotion()}}catch{}})();
+
+let dragX=null,dir=0;
+$('stage').onpointerdown=e=>{if(view()==='shake'){dragX=e.clientX;dir=0;$('stage').setPointerCapture(e.pointerId)}};
+$('stage').onpointermove=e=>{if(dragX===null)return;const d=e.clientX-dragX;if(Math.abs(d)>22){const n=Math.sign(d);if(n!==dir){dir=n;bump(.12)}dragX=e.clientX}};
+$('stage').onpointerup=$('stage').onpointercancel=()=>{dragX=null};
+$('auto').onclick=()=>{$('auto').disabled=true;clearInterval(timer);timer=setInterval(()=>bump(.12),110)};
+$('back').onclick=()=>{if(guest){leave();return}S.who=null;show('pick')};
+$('hide').onclick=()=>{if(guest){show('shake');return}if(!S.seen.includes(S.who))S.seen.push(S.who);S.who=null;show('pick')};
+
+$('addForm').onsubmit=e=>{
+  e.preventDefault();const dup=[];
+  for(const n of $('name').value.split(/[,;\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,30)).filter(Boolean))
+    S.names.some(x=>x.toLowerCase()===n.toLowerCase())?dup.push(n):S.names.push(n);
+  $('name').value='';$('setupMsg').textContent=dup.length?`${dup.join(', ')} është tashmë në listë. Shto një mbiemër ose shkronjë.`:'';save();setup();$('name').focus();
+};
+$('sample').onclick=()=>{S.names=['Arta','Besi','Drini','Era','Genti','Mira'];save();setup()};
+$('budget').oninput=e=>{S.budget=e.target.value.trim();save()};
+$('exAdd').onclick=()=>{const a=$('exA').value,b=$('exB').value;if(a&&b&&a!==b&&!S.pairs.some(p=>p.includes(a)&&p.includes(b))){S.pairs.push([a,b]);save();setup()}};
+$('start').onclick=()=>{
+  if($('name').value.trim())$('addForm').requestSubmit();
+  if(S.names.length<3){$('setupMsg').textContent='Duhen të paktën 3 emra.';return}
+  const r=draw(S.names,S.pairs,S.last);
+  if(!r){$('setupMsg').textContent='Me këto kufizime nuk del asnjë kombinim. Hiq një çift ose shto një emër.';return}
+  $('setupMsg').textContent='';S.draw=r;S.id=newId();S.sent=[];S.seen=[];S.who=null;show('pick');
+};
+$('again').onclick=()=>{
+  if(S.seen.length+S.sent.length&&!againArmed){againArmed=true;$('again').textContent='Prek sërish: duhen dërguar linke të reja';return}
+  remember();S.draw=draw(S.names,S.pairs,S.last);S.id=newId();S.sent=[];S.seen=[];S.who=null;show('pick');$('pickSub').textContent=`Emrat u përzien sërish. Shorti i ri është nr. ${S.id}; dërgo linke të reja dhe mos përdorni të vjetrat.`;
+};
+$('reset').onclick=()=>{if(!resetArmed){resetArmed=true;$('reset').textContent='Prek sërish: shorteu aktual fshihet';return}remember();S.draw=null;S.seen=[];S.who=null;show('setup')};
+
+$('snow').innerHTML=Array.from({length:34},(_,i)=>`<circle class="flake" cx="${(i*97)%800-200}" cy="${(i*61)%60-20}" r="${2+i%4}" style="animation-delay:-${(i*2.7)%9}s"/>`).join('');
+function enter(g){guest=g;session(g.code);show('shake',false)}
+function leave(){guest=null;session('');if(location.hash)location.hash='';S.who=null;show(S.draw?'pick':'setup')}
+$('codeForm').onsubmit=e=>{e.preventDefault();const g=decode($('code').value);$('codeMsg').textContent=g?'':'Linku nuk është i plotë. Kopjoje të gjithë mesazhin.';if(g){$('code').value='';enter(g)}};
+addEventListener('hashchange',()=>{const g=decode(location.hash);if(g&&g.code!==guest?.code)enter(g)});
+function boot(d){
+  if(!d?.names){try{d=JSON.parse(localStorage.getItem(KEY))}catch{}}
+  if(d?.names)S={...S,...d};
+  if(S.draw&&!S.id)S.id=newId();
+  const g=decode(location.hash)||decode(session()??'');if(g){enter(g);return}
+  // Emri i nxjerrë nuk rishfaqet vetvetiu pas rifreskimit
+  show(!S.draw?'setup':S.who&&S.view!=='pick'?'shake':'pick',false);
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script>
+</body></html>
